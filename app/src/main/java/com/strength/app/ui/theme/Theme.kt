@@ -5,34 +5,64 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Shapes
 import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
 private val DarkColorScheme = darkColorScheme(
-    primary = AccentSuccess,
-    onPrimary = AmoledBlack,
-    primaryContainer = AccentSuccessMuted,
-    onPrimaryContainer = AccentSuccess,
-    secondary = AccentSobrio,
-    onSecondary = AmoledBlack,
-    background = AmoledBlack,
-    onBackground = TextPrimary,
-    surface = AmoledSurface,
-    onSurface = TextPrimary,
-    surfaceVariant = AmoledElevated,
-    onSurfaceVariant = TextSecondary,
-    surfaceContainer = AmoledSurface,
-    surfaceContainerHigh = AmoledElevated,
-    surfaceContainerHighest = AmoledElevated,
-    surfaceContainerLow = AmoledSurface,
-    surfaceContainerLowest = AmoledBlack,
-    inverseSurface = AmoledElevated,
-    inverseOnSurface = TextPrimary,
-    inversePrimary = AccentSuccess,
-    outline = AmoledBorder,
-    outlineVariant = AmoledDivider,
-    error = AccentDestructive,
-    onError = TextPrimary
+    primary = DarkStrengthPalette.accentSuccess,
+    onPrimary = DarkStrengthPalette.background,
+    primaryContainer = DarkStrengthPalette.accentSuccessMuted,
+    onPrimaryContainer = DarkStrengthPalette.accentSuccess,
+    secondary = DarkStrengthPalette.accentSobrio,
+    onSecondary = DarkStrengthPalette.background,
+    background = DarkStrengthPalette.background,
+    onBackground = DarkStrengthPalette.textPrimary,
+    surface = DarkStrengthPalette.surface,
+    onSurface = DarkStrengthPalette.textPrimary,
+    surfaceVariant = DarkStrengthPalette.elevated,
+    onSurfaceVariant = DarkStrengthPalette.textSecondary,
+    surfaceContainer = DarkStrengthPalette.surface,
+    surfaceContainerHigh = DarkStrengthPalette.elevated,
+    surfaceContainerHighest = DarkStrengthPalette.elevated,
+    surfaceContainerLow = DarkStrengthPalette.surface,
+    surfaceContainerLowest = DarkStrengthPalette.background,
+    inverseSurface = DarkStrengthPalette.elevated,
+    inverseOnSurface = DarkStrengthPalette.textPrimary,
+    inversePrimary = DarkStrengthPalette.accentSuccess,
+    outline = DarkStrengthPalette.border,
+    outlineVariant = DarkStrengthPalette.divider,
+    error = DarkStrengthPalette.accentDestructive,
+    onError = DarkStrengthPalette.textPrimary
+)
+
+private val LightColorScheme = lightColorScheme(
+    primary = LightStrengthPalette.accentSuccess,
+    onPrimary = Color.White,
+    primaryContainer = LightStrengthPalette.accentSuccessMuted,
+    onPrimaryContainer = LightStrengthPalette.accentSuccess,
+    secondary = LightStrengthPalette.accentSobrio,
+    onSecondary = Color.White,
+    background = LightStrengthPalette.background,
+    onBackground = LightStrengthPalette.textPrimary,
+    surface = LightStrengthPalette.surface,
+    onSurface = LightStrengthPalette.textPrimary,
+    surfaceVariant = LightStrengthPalette.elevated,
+    onSurfaceVariant = LightStrengthPalette.textSecondary,
+    surfaceContainer = LightStrengthPalette.surface,
+    surfaceContainerHigh = LightStrengthPalette.elevated,
+    surfaceContainerHighest = LightStrengthPalette.elevated,
+    surfaceContainerLow = LightStrengthPalette.surface,
+    surfaceContainerLowest = LightStrengthPalette.background,
+    inverseSurface = LightStrengthPalette.accentSobrio,
+    inverseOnSurface = Color.White,
+    inversePrimary = LightStrengthPalette.accentSuccess,
+    outline = LightStrengthPalette.border,
+    outlineVariant = LightStrengthPalette.divider,
+    error = LightStrengthPalette.accentDestructive,
+    onError = Color.White
 )
 
 /** Radios de esquina del sistema de diseño. */
@@ -68,12 +98,19 @@ private val StrengthShapes = Shapes(
 
 @Composable
 fun StrengthTheme(
-    @Suppress("UNUSED_PARAMETER") darkTheme: Boolean = isSystemInDarkTheme(),
+    darkTheme: Boolean = isSystemInDarkTheme(),
     content: @Composable () -> Unit
 ) {
+    val palette = if (darkTheme) DarkStrengthPalette else LightStrengthPalette
+    if (activeStrengthColors != palette) {
+        activeStrengthColors = palette
+    }
+    val colorScheme = if (darkTheme) DarkColorScheme else LightColorScheme
+    val typography = remember(palette) { createTypography(palette) }
+
     MaterialTheme(
-        colorScheme = DarkColorScheme,
-        typography = Typography,
+        colorScheme = colorScheme,
+        typography = typography,
         shapes = StrengthShapes,
         content = content
     )

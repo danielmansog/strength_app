@@ -8,14 +8,14 @@ import androidx.compose.ui.unit.sp
 
 private const val TABULAR = "tnum"
 
-val Typography = Typography(
+fun createTypography(palette: StrengthColorPalette): Typography = Typography(
     displayLarge = TextStyle(
         fontFamily = FontFamily.Default,
         fontWeight = FontWeight.Bold,
         fontSize = 40.sp,
         lineHeight = 44.sp,
         letterSpacing = (-1).sp,
-        color = TextPrimary,
+        color = palette.textPrimary,
         fontFeatureSettings = TABULAR
     ),
     displayMedium = TextStyle(
@@ -24,7 +24,7 @@ val Typography = Typography(
         fontSize = 28.sp,
         lineHeight = 34.sp,
         letterSpacing = (-0.5).sp,
-        color = TextPrimary,
+        color = palette.textPrimary,
         fontFeatureSettings = TABULAR
     ),
     headlineMedium = TextStyle(
@@ -33,7 +33,7 @@ val Typography = Typography(
         fontSize = 30.sp,
         lineHeight = 36.sp,
         letterSpacing = (-0.6).sp,
-        color = TextPrimary,
+        color = palette.textPrimary,
         fontFeatureSettings = TABULAR
     ),
     headlineSmall = TextStyle(
@@ -42,7 +42,7 @@ val Typography = Typography(
         fontSize = 22.sp,
         lineHeight = 28.sp,
         letterSpacing = (-0.3).sp,
-        color = TextPrimary,
+        color = palette.textPrimary,
         fontFeatureSettings = TABULAR
     ),
     titleLarge = TextStyle(
@@ -51,7 +51,7 @@ val Typography = Typography(
         fontSize = 19.sp,
         lineHeight = 24.sp,
         letterSpacing = (-0.2).sp,
-        color = TextPrimary,
+        color = palette.textPrimary,
         fontFeatureSettings = TABULAR
     ),
     titleMedium = TextStyle(
@@ -59,7 +59,7 @@ val Typography = Typography(
         fontWeight = FontWeight.SemiBold,
         fontSize = 16.sp,
         lineHeight = 22.sp,
-        color = TextPrimary,
+        color = palette.textPrimary,
         fontFeatureSettings = TABULAR
     ),
     titleSmall = TextStyle(
@@ -67,7 +67,7 @@ val Typography = Typography(
         fontWeight = FontWeight.SemiBold,
         fontSize = 14.sp,
         lineHeight = 20.sp,
-        color = TextPrimary,
+        color = palette.textPrimary,
         fontFeatureSettings = TABULAR
     ),
     bodyLarge = TextStyle(
@@ -75,7 +75,7 @@ val Typography = Typography(
         fontWeight = FontWeight.Normal,
         fontSize = 15.sp,
         lineHeight = 21.sp,
-        color = TextPrimary,
+        color = palette.textPrimary,
         fontFeatureSettings = TABULAR
     ),
     bodyMedium = TextStyle(
@@ -83,7 +83,7 @@ val Typography = Typography(
         fontWeight = FontWeight.Normal,
         fontSize = 13.sp,
         lineHeight = 18.sp,
-        color = TextSecondary,
+        color = palette.textSecondary,
         fontFeatureSettings = TABULAR
     ),
     bodySmall = TextStyle(
@@ -91,7 +91,7 @@ val Typography = Typography(
         fontWeight = FontWeight.Normal,
         fontSize = 12.sp,
         lineHeight = 16.sp,
-        color = TextSecondary,
+        color = palette.textSecondary,
         fontFeatureSettings = TABULAR
     ),
     labelLarge = TextStyle(
@@ -99,7 +99,7 @@ val Typography = Typography(
         fontWeight = FontWeight.SemiBold,
         fontSize = 14.sp,
         lineHeight = 18.sp,
-        color = TextPrimary,
+        color = palette.textPrimary,
         fontFeatureSettings = TABULAR
     ),
     labelMedium = TextStyle(
@@ -107,7 +107,7 @@ val Typography = Typography(
         fontWeight = FontWeight.Medium,
         fontSize = 12.sp,
         lineHeight = 16.sp,
-        color = TextSecondary,
+        color = palette.textSecondary,
         fontFeatureSettings = TABULAR
     ),
     labelSmall = TextStyle(
@@ -115,18 +115,19 @@ val Typography = Typography(
         fontWeight = FontWeight.Normal,
         fontSize = 11.sp,
         lineHeight = 14.sp,
-        color = TextDisabled,
+        color = palette.textDisabled,
         fontFeatureSettings = TABULAR
     )
 )
 
 /** Etiqueta en mayúsculas para secciones y métricas. */
-val OverlineStyle = TextStyle(
-    fontFamily = FontFamily.Default,
-    fontWeight = FontWeight.SemiBold,
-    fontSize = 11.sp,
-    lineHeight = 14.sp,
-    letterSpacing = 0.8.sp,
-    color = TextSecondary,
-    fontFeatureSettings = TABULAR
-)
+val OverlineStyle: TextStyle
+    get() = TextStyle(
+        fontFamily = FontFamily.Default,
+        fontWeight = FontWeight.SemiBold,
+        fontSize = 11.sp,
+        lineHeight = 14.sp,
+        letterSpacing = 0.8.sp,
+        color = TextSecondary,
+        fontFeatureSettings = TABULAR
+    )

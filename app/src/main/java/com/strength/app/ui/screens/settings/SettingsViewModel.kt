@@ -7,6 +7,7 @@ import com.strength.app.data.json.ImportMode
 import com.strength.app.data.json.ImportSummary
 import com.strength.app.data.json.JsonBackupManager
 import com.strength.app.data.local.AppDatabase
+import com.strength.app.data.preferences.AppThemeMode
 import com.strength.app.data.preferences.UserPreferences
 import com.strength.app.data.preferences.UserPreferencesRepository
 import com.strength.app.data.repository.ExerciseRepository
@@ -29,6 +30,12 @@ class SettingsViewModel(
     val preferences: StateFlow<UserPreferences> =
         userPreferencesRepository.userPreferencesFlow
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000L), UserPreferences())
+
+    fun setThemeMode(mode: AppThemeMode) {
+        viewModelScope.launch {
+            userPreferencesRepository.setThemeMode(mode)
+        }
+    }
 
     fun setQuickWeightIncrement(increment: Double) {
         viewModelScope.launch {
