@@ -52,6 +52,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.strength.app.data.json.BackupPayload
 import com.strength.app.data.json.ImportMode
+import com.strength.app.data.preferences.AppThemeMode
 import com.strength.app.ui.components.AmoledCard
 import com.strength.app.ui.components.LargeHeader
 import com.strength.app.ui.components.ListRow
@@ -143,7 +144,32 @@ fun SettingsScreen(
             contentPadding = PaddingValues(horizontal = Spacing.screen, vertical = Spacing.sm),
             verticalArrangement = Arrangement.spacedBy(Spacing.sm)
         ) {
-            item { SectionLabel(text = "Entrenamiento") }
+            item { SectionLabel(text = "Apariencia") }
+            item {
+                AmoledCard(contentPadding = 0.dp) {
+                    Column(modifier = Modifier.padding(Spacing.lg)) {
+                        Text("Tema", style = MaterialTheme.typography.bodyLarge, color = TextPrimary)
+                        Text(
+                            "Elige el aspecto de la aplicación",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = TextSecondary
+                        )
+                        Spacer(modifier = Modifier.height(Spacing.md))
+                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            AppThemeMode.entries.forEach { mode ->
+                                SelectableChip(
+                                    text = mode.label,
+                                    selected = preferences.themeMode == mode,
+                                    onClick = { viewModel.setThemeMode(mode) },
+                                    modifier = Modifier.weight(1f)
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+
+            item { SectionLabel(text = "Entrenamiento", modifier = Modifier.padding(top = Spacing.sm)) }
             item {
                 AmoledCard(contentPadding = 0.dp) {
                     Column(modifier = Modifier.padding(Spacing.lg)) {
