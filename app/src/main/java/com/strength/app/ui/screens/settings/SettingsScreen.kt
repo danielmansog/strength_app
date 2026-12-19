@@ -298,7 +298,7 @@ fun SettingsScreen(
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Text(
-                        text = if (versionName.isNotBlank()) "StrengthApp $versionName" else "StrengthApp",
+                        text = "StrengthApp · Versión ${versionName.ifBlank { "1.0.1" }}",
                         style = MaterialTheme.typography.labelMedium,
                         color = TextSecondary
                     )
